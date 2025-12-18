@@ -1,0 +1,16 @@
+import{s as f,d as k,Q as u,e as m,o as c,F as g,i as x,a as i,c as h,R as b,t as w,n as v,g as p,w as l,b as s,l as M}from"./app-DW2V8Tjx.js";import{c as d}from"./createLucideIcon-BvGkCICM.js";import{_ as A,a as I}from"./Layout.vue_vue_type_script_setup_true_lang-DLARRLsi.js";import{_ as $}from"./AppLayout-CEDlPARN.js";import"./_plugin-vue_export-helper-DlAUqK2U.js";function L(t){if(!(typeof window>"u"))if(t==="system"){const a=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.classList.toggle("dark",a==="dark")}else document.documentElement.classList.toggle("dark",t==="dark")}const S=(t,e,a=365)=>{if(typeof document>"u")return;const n=a*24*60*60;document.cookie=`${t}=${e};path=/;max-age=${n};SameSite=Lax`},r=k("system");function C(){f(()=>{const e=localStorage.getItem("appearance");e&&(r.value=e)});function t(e){r.value=e,localStorage.setItem("appearance",e),S("appearance",e),L(e)}return{appearance:r,updateAppearance:t}}/**
+ * @license lucide-vue-next v0.468.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const B=d("MonitorIcon",[["rect",{width:"20",height:"14",x:"2",y:"3",rx:"2",key:"48i651"}],["line",{x1:"8",x2:"16",y1:"21",y2:"21",key:"1svkeh"}],["line",{x1:"12",x2:"12",y1:"17",y2:"21",key:"vw1qmm"}]]);/**
+ * @license lucide-vue-next v0.468.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const z=d("MoonIcon",[["path",{d:"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z",key:"a7tn18"}]]);/**
+ * @license lucide-vue-next v0.468.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const D=d("SunIcon",[["circle",{cx:"12",cy:"12",r:"4",key:"4exip2"}],["path",{d:"M12 2v2",key:"tus03m"}],["path",{d:"M12 20v2",key:"1lh1kg"}],["path",{d:"m4.93 4.93 1.41 1.41",key:"149t6j"}],["path",{d:"m17.66 17.66 1.41 1.41",key:"ptbguv"}],["path",{d:"M2 12h2",key:"1t8f8n"}],["path",{d:"M20 12h2",key:"1q8mjw"}],["path",{d:"m6.34 17.66-1.41 1.41",key:"1m8zz5"}],["path",{d:"m19.07 4.93-1.41 1.41",key:"1shlcs"}]]),E={class:"inline-flex gap-1 rounded-lg bg-neutral-100 p-1"},Q=["onClick"],T={class:"ml-1.5 text-sm"},j=u({__name:"AppearanceTabs",setup(t){const{appearance:e,updateAppearance:a}=C(),n=[{value:"light",Icon:D,label:"Light"},{value:"dark",Icon:z,label:"Dark"},{value:"system",Icon:B,label:"System"}];return(F,N)=>(c(),m("div",E,[(c(),m(g,null,x(n,({value:o,Icon:_,label:y})=>i("button",{key:o,onClick:V=>p(a)(o),class:v(["flex items-center rounded-md px-3.5 py-1.5 transition-colors",p(e)===o?"bg-white shadow-xs":"text-neutral-500 hover:bg-neutral-200/60 hover:text-black"])},[(c(),h(b(_),{class:"-ml-1 h-4 w-4"})),i("span",T,w(y),1)],10,Q)),64))]))}}),q={class:"space-y-6"},J=u({__name:"Appearance",setup(t){const e=[{title:"Appearance settings",href:"/settings/appearance"}];return(a,n)=>(c(),h($,{breadcrumbs:e},{default:l(()=>[s(p(M),{title:"Appearance settings"}),s(A,null,{default:l(()=>[i("div",q,[s(I,{title:"Appearance settings",description:"Update your account's appearance settings"}),s(j)])]),_:1})]),_:1}))}});export{J as default};

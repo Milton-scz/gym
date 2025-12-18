@@ -1,0 +1,913 @@
+/* ============================================= */
+/* TEMA CLARO MODERNO - INGENIERÍA DE SISTEMAS */
+/* ============================================= */
+
+:root {
+  /* Colores base */
+  --bg-primary: #f8f9fa;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #e9ecef;
+  --bg-quaternary: #dee2e6;
+  
+  /* Textos */
+  --text-primary: #212529;
+  --text-secondary: #495057;
+  --text-tertiary: #6c757d;
+  --text-white: #ffffff;
+  --text-black: #000000;
+  
+  /* Colores acento - más vibrantes */
+  --accent-blue: #0d6efd;
+  --accent-blue-light: #3d8bfd;
+  --accent-cyan: #00bcd4;
+  --accent-cyan-light: #26c6da;
+  --accent-red: #ff4444;
+  --accent-red-light: #ff6666;
+  --accent-green: #00c851;
+  --accent-green-light: #00e676;
+  --accent-purple: #aa66cc;
+  --accent-purple-light: #bb88dd;
+  --accent-yellow: #ffbb33;
+  --accent-orange: #fd7e14;
+  
+  /* Bordes */
+  --border-color: #ced4da;
+  --border-light: #e9ecef;
+  --border-dark: #adb5bd;
+  
+  /* Sombras más sutiles */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.2);
+  --shadow-xl: 0 12px 24px rgba(0, 0, 0, 0.25);
+  
+  /* Radios */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+  
+  /* Transiciones rápidas */
+  --transition-fast: all 0.15s ease;
+  --transition-normal: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: all 0.5s ease;
+  
+  /* Efectos de glow más sutiles */
+  --glow-blue: 0 0 8px rgba(13, 110, 253, 0.2);
+  --glow-cyan: 0 0 8px rgba(0, 188, 212, 0.2);
+  --glow-purple: 0 0 8px rgba(170, 102, 204, 0.2);
+}
+
+/* ========== RESET Y ESTILOS BASE ========== */
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  background-image: none; /* Eliminamos el fondo del modo oscuro */
+}
+
+/* ========== TIPOGRAFÍA MODERNA ========== */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700; /* Más grueso */
+  margin-bottom: 1.25rem;
+  line-height: 1.3;
+}
+
+h1 {
+  font-size: 2.5rem;
+  color: var(--accent-blue);
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+h2 {
+  font-size: 2rem;
+  color: var(--accent-purple);
+  border-bottom: 3px solid var(--accent-blue);
+  padding-bottom: 0.5rem;
+  display: inline-block;
+}
+
+/* ========== BOTONES MODERNOS ========== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-normal);
+  font-size: 1rem;
+  gap: 0.5rem;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary {
+  background-color: var(--accent-blue);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-blue-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 70%);
+  transform: scale(0);
+  transition: transform 0.5s ease;
+}
+
+.btn-primary:hover::after {
+  transform: scale(1);
+}
+
+/* ========== FORMULARIOS MODERNOS ========== */
+
+/* ========== TABLAS MODERNAS ========== */
+.data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.data-table th {
+  background-color: var(--accent-blue);
+  color: white;
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+}
+
+.data-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tr:hover {
+  background-color: var(--bg-tertiary);
+}
+
+/* ========== TARJETAS MODERNAS ========== */
+.card {
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 1.5rem;
+  transition: var(--transition-normal);
+  border: none;
+}
+
+/* ========== EFECTOS ESPECIALES ========== */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.btn-primary:hover {
+  animation: float 1.5s ease-in-out infinite;
+}
+
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem;
+  }
+  
+  h2 {
+    font-size: 1.75rem;
+  }
+  
+  .btn {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+  }
+}
+/* Contenedor principal */
+.management-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8eb 100%);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Título con efecto moderno */
+.management-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #2c3e50;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+}
+
+.management-title i {
+    color: #4285f4;
+    font-size: 2rem;
+    background: white;
+    padding: 15px;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(66, 133, 244, 0.2);
+    transition: all 0.3s ease;
+}
+
+.management-title:hover i {
+    transform: rotate(15deg) scale(1.1);
+    color: #3367d6;
+}
+
+/* Botón Nuevo con efecto */
+.btn-primary {
+    background: linear-gradient(135deg, #4285f4 0%, #3367d6 100%);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 2px 10px rgba(66, 133, 244, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(66, 133, 244, 0.4);
+}
+
+.btn-primary::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 70%);
+    transform: scale(0);
+    transition: transform 0.6s ease;
+}
+
+.btn-primary:hover::after {
+    transform: scale(1);
+}
+
+.btn-primary i {
+    transition: transform 0.3s ease;
+}
+
+.btn-primary:hover i {
+    transform: scale(1.2) rotate(90deg);
+}
+
+/* Panel de búsqueda moderno */
+.search-card {
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.search-card:hover {
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+.search-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: flex-end;
+}
+
+.search-input-col {
+    flex: 1;
+    min-width: 300px;
+}
+
+.search-label {
+    display: block;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+    color: #5f6368;
+    font-size: 0.95rem;
+    letter-spacing: 0.3px;
+}
+
+.input-group {
+    display: flex;
+    height: 50px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    border: 1px solid #dfe1e5;
+}
+
+.form-control::placeholder {
+    color: #9aa0a6;
+    opacity: 1;
+}
+
+.search-btn {
+    color: blue;
+    border: none;
+    padding: 0 1.5rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.search-btn i {
+    font-size: 1rem;
+}
+
+.reset-col {
+    flex-shrink: 0;
+}
+
+.reset-btn {
+    background: white;
+    color: #5f6368;
+    border: 1px solid #dfe1e5;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 50px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.reset-btn:hover {
+    background: #f8f9fa;
+    border-color: #4285f4;
+    color: #4285f4;
+}
+
+/* Efectos de hover modernos */
+.search-btn, .reset-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.search-btn::after, .reset-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(255,255,255,0.2), rgba(255,255,255,0));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.search-btn:hover::after, .reset-btn:hover::after {
+    opacity: 1;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .management-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+    
+    .search-row {
+        flex-direction: column;
+    }
+    
+    .search-input-col, .reset-col {
+        width: 100%;
+    }
+    
+    .reset-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Animación sutil para el icono de reset */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.reset-btn:hover i {
+    animation: spin 0.8s linear infinite;
+}
+/* Cabecera moderna con estilo tech */
+.card-header-yellow {
+  background: linear-gradient(135deg, #4285F4 0%, #34A853 100%); /* Degradado Google inspirado en Material Design */
+  padding: 1.25rem 1.5rem;
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 4px 12px rgba(66, 133, 244, 0.2);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Efecto de borde inferior moderno */
+.card-header-yellow::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #EA4335 0%, #FBBC05 50%, #34A853 100%);
+}
+
+/* Contenedor flexible mejorado */
+.flex.items-center {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* Título moderno */
+.text-lg.font-bold.text-white {
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  color: white !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  letter-spacing: 0.5px;
+  margin: 0;
+  position: relative;
+  display: inline-block;
+}
+
+/* Efecto de subrayado animado */
+.text-lg.font-bold.text-white::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: white;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease;
+}
+
+.card-header-yellow:hover .text-lg.font-bold.text-white::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Efecto de partículas (opcional para estilo más tech) */
+.card-header-yellow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 20%),
+    radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.1) 0%, transparent 20%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card-header-yellow:hover::before {
+  opacity: 1;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .card-header-yellow {
+    padding: 1rem;
+    border-radius: 10px 10px 0 0;
+  }
+  
+  .fa-id-card {
+    font-size: 1.5rem !important;
+    padding: 10px;
+  }
+  
+  .text-lg.font-bold.text-white {
+    font-size: 1.25rem !important;
+  }
+}
+/* Contenedor principal moderno */
+.form-section {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e0e0e0;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Encabezado de sección con estilo tech */
+.form-section-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #f1f1f1;
+  transition: all 0.3s ease;
+}
+/* Icono moderno con efecto neón */
+.form-section-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, #4285f4 0%, #34a853 100%);
+  border-radius: 12px;
+  margin-right: 1.2rem;
+  box-shadow: 0 4px 12px rgba(66, 133, 244, 0.3);
+  transition: all 0.3s ease;
+}
+
+.form-section-icon i {
+  color: white;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+/* Título con efecto gradiente */
+.font-semibold {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin: 0;
+  position: relative;
+  background: linear-gradient(90deg, #4285f4, #34a853);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: all 0.3s ease;
+}
+
+/* Efecto de borde animado */
+.font-semibold::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #ea4335, #fbbc05);
+  transition: width 0.3s ease;
+}
+
+.form-section:hover .font-semibold::after {
+  width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .form-section {
+    padding: 1.2rem;
+  }
+  
+  .form-section-icon {
+    width: 42px;
+    height: 42px;
+    margin-right: 1rem;
+  }
+  
+  .font-semibold {
+    font-size: 1.3rem;
+  }
+}
+
+/* Etiqueta con estilo moderno */
+.form-label {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #2d3748;
+  letter-spacing: 0.3px;
+  transition: all 0.3s ease;
+}
+
+/* Grupo de entrada con efecto tech */
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: 10px;
+  background-color: #ffffff;
+  border: 2px solid #e2e8f0;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.input-group:hover {
+  border-color: #4299e1;
+  box-shadow: 0 4px 12px rgba(66, 153, 225, 0.15);
+}
+
+/* Icono con efecto */
+.input-icon {
+  padding: 0 1rem;
+  display: flex;
+  align-items: center;
+  color: #718096;
+  transition: all 0.3s ease;
+}
+
+.input-group:hover .input-icon {
+  color: #4299e1;
+}
+
+.input-group:focus-within .input-icon {
+  color: #3182ce;
+  transform: scale(1.1);
+}
+
+.fa-user {
+  font-size: 1.1rem;
+}
+
+/* Campo de entrada moderno */
+.form-input {
+  flex: 1;
+  padding: 0.875rem 1rem;
+  padding-left: 0.5rem;
+  background: transparent;
+  border: none;
+  color: #2d3748;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.form-input::placeholder {
+  color: #a0aec0;
+  opacity: 1;
+  font-style: italic;
+}
+
+/* Estilos de error modernos */
+.input-error {
+  border-color: #e53e3e !important;
+  animation: shake 0.5s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
+
+.input-error-message {
+  color: #e53e3e;
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+}
+
+.input-error-message::before {
+  content: "⚠";
+  font-size: 1rem;
+}
+
+/* Efecto de onda para el icono al enfocar */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.input-group:focus-within .fa-user {
+  animation: pulse 1s ease infinite;
+}
+
+/* Efecto de borde flotante */
+.input-group::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #4299e1, #38b2ac);
+  transition: width 0.4s ease;
+}
+
+.input-group:focus-within::after {
+  width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .form-input {
+    padding: 0.75rem 0.875rem;
+    font-size: 0.95rem;
+  }
+  
+  .input-icon {
+    padding: 0 0.75rem;
+  }
+}
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+/* Contenedor principal */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid #edf2f7;
+}
+
+/* Botón Secundario (Cancelar) - Estilo Moderno */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.875rem 1.75rem;
+  background-color: #ffffff;
+  color: #4299e1;
+  border: 2px solid #4299e1;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 2px 6px rgba(66, 153, 225, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-secondary:hover {
+  background-color: #ebf8ff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(66, 153, 225, 0.2);
+  color: #3182ce;
+  border-color: #3182ce;
+}
+
+.btn-secondary i {
+  transition: transform 0.3s ease;
+}
+
+.btn-secondary:hover i {
+  transform: translateX(-4px);
+}
+
+/* Efecto de onda al pasar el mouse */
+.btn-secondary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(66, 153, 225, 0.1), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.btn-secondary:hover::after {
+  transform: translateX(100%);
+}
+
+/* Botón Primario (Registrar) - Estilo Tech */
+.btn-primary-black {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.875rem 1.75rem;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 4px 12px rgba(66, 153, 225, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary-black:hover:not(:disabled) {
+  background: linear-gradient(135deg, #3182ce 0%, #2c5282 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(49, 130, 206, 0.4);
+}
+
+.btn-primary-black i {
+  transition: transform 0.3s ease;
+}
+
+.btn-primary-black:hover:not(:disabled) i {
+  transform: rotate(10deg) scale(1.1);
+}
+
+/* Efecto de partículas al pasar el mouse */
+.btn-primary-black::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 70%);
+  transform: scale(0);
+  transition: transform 0.6s ease;
+}
+
+.btn-primary-black:hover:not(:disabled)::before {
+  transform: scale(1);
+}
+
+/* Efecto de carga */
+
+/* Responsive */
+@media (max-width: 768px) {
+  .form-actions {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .btn-secondary,
+  .btn-primary-black {
+    width: 100%;
+    padding: 0.75rem 1.5rem;
+  }
+  
+  .mr-3 {
+    margin-right: 0 !important;
+  }
+}
+
+/* Animación para el icono de guardar */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.btn-primary-black:hover:not(:disabled) .fa-save {
+  animation: bounce 0.8s infinite;
+}
